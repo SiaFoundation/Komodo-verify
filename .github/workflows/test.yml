@@ -16,14 +16,14 @@ jobs:
       matrix:
         go-version: [1.25, 1.26]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
           go-version: ${{ matrix.go-version }}
       - name: Update core dependency
         run: |
           go get go.sia.tech/core@master
           go mod tidy
-      - uses: SiaFoundation/workflows/.github/actions/go-test@master
+      - uses: SiaFoundation/workflows/.github/actions/go-test@22e56c0750c0febb09784caa01c60021e0b5f111 # master
         with:
           go-test-args: ${{ inputs.go-test-args }}
